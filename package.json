@@ -1,0 +1,17 @@
+{
+  "name": "brightboard-3d",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:public": "next build && node -e \"const fs=require('fs'),p=require('path');if(fs.existsSync('out')){fs.cpSync('out','server/public',{recursive:true});console.log('Copied out/ to server/public/');}\"",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.128.0"
+  }
+}

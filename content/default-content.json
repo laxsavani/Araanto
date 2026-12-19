@@ -1,0 +1,448 @@
+{
+  "brand": {
+    "name": "ARAANTO",
+    "suffix": "INTERNATIONAL",
+    "logo": "/araanto-logo.png",
+    "tagline": "Smarter displays for education and business."
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Company",
+      "href": "#trust"
+    },
+    {
+      "label": "Our Services",
+      "href": "#solutions"
+    },
+    {
+      "label": "Interactive Panel",
+      "href": "#classroom"
+    },
+    {
+      "label": "Support",
+      "href": "#contact"
+    },
+    {
+      "label": "Insights",
+      "href": "#voices"
+    },
+    {
+      "label": "Contact Us",
+      "href": "#contact"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Technology deployment partner",
+    "title": "Smarter Displays. Better Experiences. Real Impact.",
+    "text": "End-to-end technology deployment, secure surveillance networks and smart audio-visual systems for education and corporate clients.",
+    "primaryLabel": "Connect with us",
+    "primaryHref": "#contact",
+    "secondaryLabel": "Download Brochure",
+    "secondaryHref": "",
+    "spec": "Interactive panels  ·  Kiosks  ·  Wi-Fi  ·  Biometrics"
+  },
+  "trust": {
+    "eyebrow": "Our track record",
+    "title": "A Strong Foundation of Trust",
+    "text": "Delivering consistent performance through experience, scale and long-term client relationships.",
+    "stats": [
+      {
+        "value": "19+",
+        "label": "Years of industry experience"
+      },
+      {
+        "value": "50K+",
+        "label": "Happy clients across India"
+      },
+      {
+        "value": "20+",
+        "label": "Innovative products"
+      },
+      {
+        "value": "45+",
+        "label": "Global tech partners"
+      },
+      {
+        "value": "425+",
+        "label": "Cities, projects delivered"
+      }
+    ]
+  },
+  "solutions": {
+    "eyebrow": "What we do",
+    "title": "Solutions Built for Everyday Use",
+    "text": "Simple, powerful, and designed to fit seamlessly into your environment.",
+    "items": [
+      {
+        "icon": "panel",
+        "tag": "Display",
+        "title": "Interactive Display Panels",
+        "text": "Enhance classrooms, meeting rooms, and presentations with responsive touch-enabled interactive display panels.",
+        "image": "/solutions/sol-1.jpg"
+      },
+      {
+        "icon": "kiosk",
+        "tag": "Self-service",
+        "title": "Interactive Kiosks",
+        "text": "Enable users to access information, complete transactions, and interact with digital services independently.",
+        "image": "/solutions/sol-2.jpg"
+      },
+      {
+        "icon": "wifi",
+        "tag": "Network",
+        "title": "Wi-Fi Solution Systems",
+        "text": "Deliver reliable, high-speed wireless connectivity for businesses, educational institutions, and public spaces.",
+        "image": "/solutions/sol-3.jpg"
+      },
+      {
+        "icon": "bell",
+        "tag": "Entry",
+        "title": "Auto Bell",
+        "text": "A smart video door phone with visitor alerts, two-way talk, and access control.",
+        "image": "/solutions/sol-4.jpg"
+      },
+      {
+        "icon": "lab",
+        "tag": "Education",
+        "title": "Computer Lab Solutions",
+        "text": "Build efficient and collaborative computer labs with modern hardware, networking, and smart infrastructure.",
+        "image": "/solutions/sol-5.jpg"
+      },
+      {
+        "icon": "fingerprint",
+        "tag": "Security",
+        "title": "Biometric System",
+        "text": "Secure your workplace with advanced biometric attendance and access control solutions for accurate identification.",
+        "image": "/solutions/sol-6.jpg"
+      }
+    ]
+  },
+  "why": {
+    "eyebrow": "Why Araanto",
+    "title": "Why Businesses Choose Araanto",
+    "text": "Because technology should not be complicated. It should work smoothly, reliably and make a real difference.",
+    "points": [
+      {
+        "title": "Easy to Use",
+        "text": "Designed for smooth and simple interaction, even for first-time users."
+      },
+      {
+        "title": "Reliable Performance",
+        "text": "Built to deliver consistent and stable performance in daily operations."
+      },
+      {
+        "title": "Complete Support",
+        "text": "End-to-end assistance from consultation and installation to training."
+      },
+      {
+        "title": "Scalable Solutions",
+        "text": "Flexible systems that adapt and grow with your business needs."
+      }
+    ]
+  },
+  "classroom": {
+    "title": "One panel. Every learner looking up.",
+    "text": "Interactive display panels turn classrooms and meeting rooms into one shared touch canvas.",
+    "callouts": [
+      {
+        "value": "425+",
+        "text": "cities where Araanto projects are delivered"
+      },
+      {
+        "value": "50K+",
+        "text": "happy clients across India"
+      }
+    ]
+  },
+  "clients": {
+    "title": "Trusted by teams across India",
+    "text": "From schools and corporate offices to large industrial groups and public bodies.",
+    "clients": [
+      "Aditya Birla Group",
+      "Adani",
+      "Cisco",
+      "Gujarat Police"
+    ],
+    "partnersTitle": "Our global tech partners",
+    "partners": [
+      "Cisco",
+      "Dahua",
+      "Dell",
+      "Hikvision",
+      "Honeywell",
+      "HP",
+      "LG",
+      "Samsung"
+    ],
+    "groupTitle": "Araanto group of companies",
+    "group": [
+      {
+        "name": "All SIL Industries",
+        "text": "High-quality silica solutions"
+      },
+      {
+        "name": "CrosDot",
+        "text": "Smart software for businesses"
+      },
+      {
+        "name": "Reva SIL Industries",
+        "text": "Premium industrial silica products"
+      }
+    ]
+  },
+  "voices": {
+    "testimonialsTitle": "What our clients say",
+    "testimonials": [
+      {
+        "name": "Rahul Mehta",
+        "role": "Corporate Office",
+        "text": "The system is easy to use and has made a big difference in how we teach and present."
+      },
+      {
+        "name": "Radiant International School",
+        "role": "Education",
+        "text": "Araanto International has been a one stop solution for all our technical network's needs. They have a fabulous team of networks who understand our requirements and deliver a quality product."
+      }
+    ],
+    "certTitle": "Certificates and achievements",
+    "certificates": [
+      {
+        "title": "Certificate 1",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=1-3.png"
+      },
+      {
+        "title": "Certificate 2",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=2.png"
+      },
+      {
+        "title": "Certificate 3",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=3.png"
+      },
+      {
+        "title": "Certificate 4",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=4.png"
+      },
+      {
+        "title": "Certificate 5",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=5.png"
+      },
+      {
+        "title": "Certificate 6",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=6.png"
+      },
+      {
+        "title": "Certificate 7",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=7.png"
+      },
+      {
+        "title": "Certificate 8",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=8.png"
+      },
+      {
+        "title": "Certificate 9",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=9.png"
+      },
+      {
+        "title": "Certificate 10",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=10.png"
+      },
+      {
+        "title": "Certificate 11",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=11.png"
+      },
+      {
+        "title": "Certificate 12",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=12.png"
+      },
+      {
+        "title": "Certificate 13",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=13.png"
+      },
+      {
+        "title": "Certificate 14",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=14.png"
+      },
+      {
+        "title": "Certificate 15",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=15.png"
+      },
+      {
+        "title": "Certificate 16",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=16.png"
+      },
+      {
+        "title": "Certificate 17",
+        "image": "https://araanto.flexioninfotech.site/api/media/convert?format=webp&filename=17.png"
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Let's plan your next installation",
+    "text": "Tell us about your space and we will suggest the right products.",
+    "email": "sales@araanto.com",
+    "phones": [
+      "9998761629",
+      "9909419214",
+      "9913811443"
+    ],
+    "faqTitle": "Frequently asked questions",
+    "faqs": [
+      {
+        "q": "What products does Araanto offer?",
+        "a": "Interactive display panels, interactive kiosks, Wi-Fi and IT networking, CCTV surveillance, biometric systems, video door phones, sound systems, PDLC smart film and computer lab solutions."
+      },
+      {
+        "q": "Which industries do you serve?",
+        "a": "We serve education and corporate clients, along with industrial groups and public bodies."
+      },
+      {
+        "q": "Do you provide installation support?",
+        "a": "Yes. Our support covers consultation, installation and training."
+      },
+      {
+        "q": "Can I request a demo before purchase?",
+        "a": "Yes. Use the form on this page or call the team to arrange a demo."
+      },
+      {
+        "q": "Are your products customizable?",
+        "a": "Our systems are flexible and scale with your needs. Share your requirements and we will advise."
+      },
+      {
+        "q": "Do you offer after-sales support?",
+        "a": "Yes. Our team supports you after installation as well. Reach us from the Support link or by phone."
+      },
+      {
+        "q": "How do I choose the right product?",
+        "a": "Tell us about your space, number of users and goals. We will recommend a fitting solution."
+      },
+      {
+        "q": "How can I contact your team?",
+        "a": "Call 9998761629, 9909419214 or 9913811443, or write to sales@araanto.com."
+      }
+    ],
+    "offices": [
+      {
+        "city": "Surat",
+        "tag": "Head office",
+        "address": "2001, The Palladium Mall, Yogi Chowk, Varachha, Surat - 395006, Gujarat, India"
+      },
+      {
+        "city": "Ahmedabad",
+        "tag": "",
+        "address": "C 918, Siddhi Vinayak Tower, Kataria Automobiles Road, Makarba, Ahmedabad, Gujarat 380051"
+      },
+      {
+        "city": "Rajkot",
+        "tag": "",
+        "address": "119, Shilpan Prime Shop, 80 Feet, Punit Nagar Rd, near Matuki Restaurant, Mavdi, Rajkot, Gujarat 360004"
+      },
+      {
+        "city": "Vadodara",
+        "tag": "",
+        "address": "Sama-Savali Road, near Vadodara Airport, Vadodara - 390008"
+      }
+    ]
+  },
+  "footer": {
+    "lead": "We are one of the leading suppliers of security and display products",
+    "services": [
+      "Interactive Touch Panel",
+      "IT Networking Solution",
+      "CCTV Surveillance",
+      "Biometric System",
+      "Interactive Kiosks",
+      "Boom Barrier",
+      "Gate Automation",
+      "Intercom System",
+      "Sound System",
+      "Video Door Phone",
+      "PDLC Smart Film",
+      "Computer Lab"
+    ],
+    "platform": [
+      {
+        "label": "Home",
+        "href": "#top"
+      },
+      {
+        "label": "Our Services",
+        "href": "#solutions"
+      },
+      {
+        "label": "About Us",
+        "href": "#trust"
+      },
+      {
+        "label": "Career",
+        "href": "#contact"
+      },
+      {
+        "label": "Contact Us",
+        "href": "#contact"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "#"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "#"
+      }
+    ],
+    "social": [
+      {
+        "label": "Instagram",
+        "href": "#"
+      },
+      {
+        "label": "LinkedIn",
+        "href": "#"
+      },
+      {
+        "label": "Facebook",
+        "href": "#"
+      },
+      {
+        "label": "Twitter",
+        "href": "#"
+      },
+      {
+        "label": "YouTube",
+        "href": "#"
+      }
+    ],
+    "copyright": "©2026 Araanto International. All rights reserved.",
+    "credit": "Developed by Flexion Infotech Pvt. Ltd."
+  },
+  "showcase": {
+    "eyebrow": "Seminars & Branding",
+    "title": "Live Seminars, Workshops & Brand Installations.",
+    "slides": [
+      {
+        "title": "Aditya Birla Group & Araanto International",
+        "image": "/showcase/aditya-birla.jpg"
+      },
+      {
+        "title": "Educator & School Leadership Seminar",
+        "image": "/showcase/seminar-1.jpg"
+      },
+      {
+        "title": "Araanto Smart Classroom Branding",
+        "image": "/showcase/branding-1.jpg"
+      },
+      {
+        "title": "Hands-On Teacher Training Workshop",
+        "image": "/showcase/seminar-2.jpg"
+      },
+      {
+        "title": "Corporate & Enterprise Experience Zone",
+        "image": "/showcase/branding-2.jpg"
+      }
+    ]
+  }
+}

@@ -1,28 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 
 const DEFAULT_SLIDES = [
-  {
-    title: "Aditya Birla Group & Araanto International",
-    image: "/showcase/aditya-birla.jpg",
-  },
-  {
-    title: "Educator & School Leadership Seminar",
-    image: "/showcase/seminar-1.jpg",
-  },
-  {
-    title: "Araanto Smart Classroom Branding",
-    image: "/showcase/branding-1.jpg",
-  },
-  {
-    title: "Hands-On Teacher Training Workshop",
-    image: "/showcase/seminar-2.jpg",
-  },
-  {
-    title: "Corporate & Enterprise Experience Zone",
-    image: "/showcase/branding-2.jpg",
-  },
+  { title: "Aditya Birla Group & Araanto International", image: "/showcase/aditya-birla.jpg" },
+  { title: "Educator & School Leadership Seminar", image: "/showcase/seminar-1.jpg" },
+  { title: "Araanto Smart Classroom Branding", image: "/showcase/branding-1.jpg" },
+  { title: "Hands-On Teacher Training Workshop", image: "/showcase/seminar-2.jpg" },
+  { title: "Corporate & Enterprise Experience Zone", image: "/showcase/branding-2.jpg" },
+];
+
+const MACRO_TILES = [
+  { title: "AI Digital Board — Live Demo", image: "/solutions/sol-1.jpg", label: "Display" },
+  { title: "Interactive Smart Kiosk", image: "/solutions/sol-2.jpg", label: "Self-Service" },
+  { title: "Smart Classroom Installation", image: "/showcase/branding-1.jpg", label: "Classroom" },
+  { title: "Biometric Security Sensor", image: "/solutions/sol-6.jpg", label: "Smart Lock" },
 ];
 
 export default function PhotoShowcase({ showcase, slides }) {
@@ -31,19 +23,47 @@ export default function PhotoShowcase({ showcase, slides }) {
     DEFAULT_SLIDES;
   const eyebrow = showcase?.eyebrow || "Seminars & Branding";
   const title = showcase?.title || "Live Seminars, Workshops & Brand Installations.";
-  const [idx, setIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
 
-  useEffect(() => {
-    if (paused || items.length <= 1) return;
-    const timer = setInterval(() => {
-      setIdx((cur) => (cur + 1) % items.length);
-    }, 3600);
-    return () => clearInterval(timer);
-  }, [paused, items.length]);
+  const trackRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const [lightbox, setLightbox] = useState(null);
+  const dragState = useRef({ down: false, startX: 0, scrollLeft: 0, moved: false });
 
-  const prev = () => setIdx((cur) => (cur - 1 + items.length) % items.length);
-  const next = () => setIdx((cur) => (cur + 1) % items.length);
+  const scrollByCard = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.min(480, el.clientWidth * 0.72);
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+    setActive((cur) => (cur + dir + items.length) % items.length);
+  };
+
+  const onPointerDown = (e) => {
+    const el = trackRef.current;
+    if (!el) return;
+    dragState.current = {
+      down: true,
+      startX: e.clientX,
+      scrollLeft: el.scrollLeft,
+      moved: false,
+    };
+  };
+
+  const onPointerMove = (e) => {
+    const el = trackRef.current;
+    if (!el || !dragState.current.down) return;
+    const dx = e.clientX - dragState.current.startX;
+    if (Math.abs(dx) > 6) dragState.current.moved = true;
+    el.scrollLeft = dragState.current.scrollLeft - dx * 1.25;
+  };
+
+  const onPointerUp = () => {
+    dragState.current.down = false;
+  };
+
+  const openLightbox = (img) => {
+    if (dragState.current.moved) return;
+    setLightbox(img);
+  };
 
   return (
     <section id="showcase" aria-label="Seminars and Branding">
@@ -52,58 +72,82 @@ export default function PhotoShowcase({ showcase, slides }) {
           <p className="eyebrow"><i></i>{eyebrow}</p>
           <h2>{title}</h2>
         </div>
+      </div>
 
-        <div
-          className="showcase-frame"
-          data-rv
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div
-            className="showcase-track"
-            style={{ transform: `translate3d(-${idx * 100}%, 0, 0)` }}
+      {/* Cartier-style Staggered Horizontal Drag Gallery */}
+      <div
+        className="stag-gallery"
+        ref={trackRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerLeave={onPointerUp}
+      >
+        {items.map((slide, i) => (
+          <figure
+            key={i}
+            className={`stag-card v${i % 3}`}
+            onClick={() => openLightbox(slide)}
           >
-            {items.map((slide, i) => (
-              <div className="showcase-slide" key={i}>
-                <div className="showcase-media">
-                  <img src={slide.image} alt={slide.title || "Araanto showcase"} />
-                </div>
-              </div>
-            ))}
-          </div>
+            <img src={slide.image} alt={slide.title || "Araanto showcase"} draggable="false" />
+            <span className="stag-enlarge">ENLARGE</span>
+          </figure>
+        ))}
+      </div>
 
-          <button
-            type="button"
-            className="showcase-arrow prev"
-            aria-label="Previous photo"
-            onClick={prev}
-          >
-            &#9664;
-          </button>
-          <button
-            type="button"
-            className="showcase-arrow next"
-            aria-label="Next photo"
-            onClick={next}
-          >
-            &#9654;
-          </button>
+      <div className="stag-controls">
+        <button type="button" aria-label="Previous" onClick={() => scrollByCard(-1)}>&#9664;</button>
+        <span className="stag-drag-hint">
+          <i /> DRAG <i />
+        </span>
+        <button type="button" aria-label="Next" onClick={() => scrollByCard(1)}>&#9654;</button>
+      </div>
 
-          <div className="showcase-dots" role="tablist" aria-label="Choose photo">
-            {items.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                role="tab"
-                aria-selected={idx === i}
-                aria-label={`Slide ${i + 1}`}
-                className={idx === i ? "active" : ""}
-                onClick={() => setIdx(i)}
-              />
-            ))}
-          </div>
+      {/* 2x2 Macro Detail Grid */}
+      <div className="wrap macro-wrap">
+        <div className="macro-head" data-rv>
+          <p className="eyebrow"><i></i>Close-Up Details</p>
+        </div>
+        <div className="macro-grid">
+          {MACRO_TILES.map((m, i) => (
+            <figure
+              key={i}
+              className="macro-tile"
+              data-rv
+              onClick={() => setLightbox(m)}
+            >
+              <img src={m.image} alt={m.title} />
+              <figcaption>
+                <span>{m.label}</span>
+                <b>ENLARGE +</b>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
+
+      {/* Fullscreen White Lightbox */}
+      {lightbox && (
+        <div
+          className="lb-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.title}
+          onClick={() => setLightbox(null)}
+        >
+          <button
+            type="button"
+            className="studio-close lb-close"
+            onClick={() => setLightbox(null)}
+          >
+            CLOSE <span>×</span>
+          </button>
+          <figure className="lb-frame" onClick={(e) => e.stopPropagation()}>
+            <img src={lightbox.image} alt={lightbox.title} />
+            <figcaption>{lightbox.title}</figcaption>
+          </figure>
+        </div>
+      )}
     </section>
   );
 }

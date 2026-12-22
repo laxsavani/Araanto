@@ -2,6 +2,9 @@ import ThreeScene from "../components/ThreeScene";
 import PageLoader from "../components/PageLoader";
 import SiteHeader from "../components/SiteHeader";
 import BackToTop from "../components/BackToTop";
+import StudioInspector from "../components/StudioInspector";
+import ChapterRail from "../components/ChapterRail";
+import LockPortal from "../components/LockPortal";
 import BrandBadge from "../components/BrandBadge";
 import PhotoShowcase from "../components/PhotoShowcase";
 import SolutionsScroll from "../components/SolutionsScroll";
@@ -105,6 +108,9 @@ export default async function Home() {
         {/* 5b. Seminars & Branding automatic photo showcase */}
         <PhotoShowcase showcase={showcase} />
 
+        {/* 5c. Cartier-style Dark Navy Portal to Chapter 2 (Smart Lock) */}
+        <LockPortal />
+
         {/* 6. Clients, partners, group */}
         <section id="clients" aria-label="Clients and partners">
           <div className="wrap">
@@ -205,6 +211,8 @@ export default async function Home() {
         </div>
       </footer>
       <BackToTop />
+      <ChapterRail />
+      <StudioInspector />
     </>
   );
 }

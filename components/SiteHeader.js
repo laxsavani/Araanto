@@ -169,6 +169,7 @@ export default function SiteHeader({ brand, services = [] }) {
           <a className="nav-hl alt" href="/shop?category=Smart+Lock">
             Smart Lock
           </a>
+          <a href="/showroom">3D Showroom</a>
           <a href="#contact">Contact Us</a>
         </nav>
 

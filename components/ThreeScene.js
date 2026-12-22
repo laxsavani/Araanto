@@ -139,17 +139,45 @@ export default function ThreeScene({ brand = "ARAANTO" }) {
 
     if(!renderer){return function(){canvas.remove();};}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure=1.06;
     var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(32,1,.1,200);
-    scene.add(new THREE.HemisphereLight(0xffffff,0xaac8e6,.9));
-    var key=new THREE.DirectionalLight(0xffffff,.42);key.position.set(4,6,9);scene.add(key);
+    /* Procedural HDRI studio reflections */
+    var pmrem=new THREE.PMREMGenerator(renderer);
+    var envScene=new THREE.Scene();envScene.background=new THREE.Color(0xf2f6fb);
+    var eGeo=new THREE.PlaneGeometry(18,10);
+    var eTop=new THREE.Mesh(eGeo,new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));eTop.position.set(0,10,0);eTop.rotation.x=Math.PI/2;envScene.add(eTop);
+    var eL=new THREE.Mesh(eGeo,new THREE.MeshBasicMaterial({color:0xdbeafe,side:THREE.DoubleSide}));eL.position.set(-12,2,4);eL.rotation.y=Math.PI/2;envScene.add(eL);
+    var eR=new THREE.Mesh(eGeo,new THREE.MeshBasicMaterial({color:0xfef3c7,side:THREE.DoubleSide}));eR.position.set(12,3,-2);eR.rotation.y=-Math.PI/2;envScene.add(eR);
+    var envRT=pmrem.fromScene(envScene,.04);scene.environment=envRT.texture;pmrem.dispose();
+    scene.add(new THREE.HemisphereLight(0xffffff,0xb7cee6,.95));
+    var key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(5,7,10);scene.add(key);
+    var rim=new THREE.DirectionalLight(0x0272c6,.48);rim.position.set(-7,3,-5);scene.add(rim);
+    var warm=new THREE.DirectionalLight(0xf8de7e,.32);warm.position.set(6,-2,-4);scene.add(warm);
     var rig=new THREE.Group();rig.rotation.order='YXZ';scene.add(rig);
+
+    /* ---------- Cartier-style subtle 3D showroom arches ---------- */
+    var arches=new THREE.Group();scene.add(arches);
+    var archMats=[];
+    function makeArch(zPos,scale,opBase){
+      var mat=new THREE.MeshBasicMaterial({color:0x144272,transparent:true,opacity:opBase,side:THREE.DoubleSide});
+      var gold=new THREE.MeshBasicMaterial({color:0xf8de7e,transparent:true,opacity:opBase*2.2,side:THREE.DoubleSide});
+      archMats.push({m:mat,b:opBase},{m:gold,b:opBase*2.2});
+      var rOuter=new THREE.RingGeometry(4.6*scale,4.78*scale,48,1,0,Math.PI);
+      var m1=new THREE.Mesh(rOuter,mat);m1.position.set(0,-.2,zPos);arches.add(m1);
+      var rGold=new THREE.RingGeometry(4.52*scale,4.57*scale,48,1,0,Math.PI);
+      var m2=new THREE.Mesh(rGold,gold);m2.position.set(0,-.2,zPos+.02);arches.add(m2);
+    }
+    makeArch(-3.8,1.0,.06);
+    makeArch(-7.2,1.28,.045);
+    makeArch(-10.8,1.58,.032);
 
     /* ---------- board ---------- */
     function rrShape(w,h,r){var s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s;}
     var FW=6.7,FH=3.95,D=.24;
     var fg=new THREE.ExtrudeGeometry(rrShape(FW,FH,.14),{depth:D,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:3,curveSegments:10});fg.translate(0,0,-D/2);
     var board=new THREE.Group();rig.add(board);
-    board.add(new THREE.Mesh(fg,new THREE.MeshStandardMaterial({color:0x0f2238,metalness:.3,roughness:.45})));
+    board.add(new THREE.Mesh(fg,new THREE.MeshStandardMaterial({color:0x162233,metalness:.78,roughness:.25})));
     var screenTex=new THREE.CanvasTexture(sc);screenTex.anisotropy=8;
     var screen=new THREE.Mesh(new THREE.PlaneGeometry(6.36,3.577),new THREE.MeshBasicMaterial({map:screenTex}));screen.position.set(0,.075,.165);board.add(screen);
     var shc=document.createElement('canvas');shc.width=256;shc.height=256;var sx=shc.getContext('2d');var sg=sx.createLinearGradient(0,256,256,0);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(.42,'rgba(255,255,255,.0)');sg.addColorStop(.5,'rgba(255,255,255,.2)');sg.addColorStop(.62,'rgba(255,255,255,0)');sg.addColorStop(1,'rgba(255,255,255,.07)');sx.fillStyle=sg;sx.fillRect(0,0,256,256);
@@ -313,8 +341,11 @@ export default function ThreeScene({ brand = "ARAANTO" }) {
       /* props */
       floaters.visible=cls<.98;var fs=Math.max(.001,1-cls);floaters.scale.setScalar(fs);
       var side=clamp(pose.x/1.4,-1,1);fl.forEach(function(f){f.o.position.x=Math.abs(f.bx)>2.5?Math.abs(f.bx)*side:f.bx;f.o.position.y=f.y+Math.sin(t*f.sp+f.ph)*.18;f.o.rotation.y=t*f.rot*.6+f.ph;});
-      room.visible=cls>.003;
-      roomMats.forEach(function(m){m.opacity=cls;m.transparent=cls<.999;});
+      var roomOp=clamp(cls*2.5,0,1);
+      room.visible=roomOp>.01;
+      roomMats.forEach(function(m){m.opacity=roomOp;m.transparent=roomOp<.999;});
+      arches.visible=cls<.95;
+      if(arches.visible){var af=1-cls;archMats.forEach(function(a){a.m.opacity=a.b*af;});arches.position.y=Math.sin(t*.4)*.08;}
       if(room.visible){
         if(raise)raise.rotation.z=-.15+Math.sin(t*2.2)*.12;
         hSec.rotation.z=-t*Math.PI/3;
